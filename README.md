@@ -20,6 +20,30 @@ Help thousands of users migrate from Windows to Linux by providing:
 - ✅ Alternative programs
 - ✅ Compatibility information
 
+---
+
+## 📊 **Spende Deine Programmliste!**
+
+**⚡ Der einfachste Weg zu helfen - 5 Minuten, riesiger Impact!**
+
+Teile anonym deine installierte Software und hilf der Community:
+
+```bash
+git clone https://github.com/stlas/migrateme-database.git
+cd migrateme-database/scripts
+python3 donate_scan.py
+```
+
+**🔒 100% Transparent:**
+- ✅ Nur Programmnamen (keine Pfade, Namen, IPs)
+- ✅ Vorschau BEVOR du zustimmst
+- ✅ Open Source - prüfe den Code!
+- ✅ Hilft tausenden Usern!
+
+**👉 [Mehr Infos zur Data Donation](docs/DATA_DONATION.md)**
+
+---
+
 ## 📊 Stats
 
 ```

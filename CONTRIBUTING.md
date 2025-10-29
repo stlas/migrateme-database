@@ -4,7 +4,30 @@ First off, **thank you** for considering contributing! This database exists beca
 
 ## 🎯 How Can I Contribute?
 
-### 1. Add a New Program
+### 1. 📊 Spende Deine Programmliste! (Einfachste Methode)
+
+**⚡ 5 Minuten, riesiger Impact!**
+
+Hilf uns indem du deine installierte Software teilst - komplett anonym und sicher!
+
+```bash
+# Download & Run
+git clone https://github.com/stlas/migrateme-database.git
+cd migrateme-database/scripts
+python3 donate_scan.py
+```
+
+**Das bringt's:**
+- ✅ Wir wissen welche Programme wichtig sind
+- ✅ Wir können Prioritäten setzen
+- ✅ Du hilfst tausenden Usern!
+- ✅ 100% anonym & transparent
+
+**👉 [Ausführliche Anleitung](docs/DATA_DONATION.md)**
+
+---
+
+### 2. Add a New Program
 
 The easiest way to contribute!
 
