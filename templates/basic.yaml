@@ -1,0 +1,118 @@
+# ===================================
+# MEDIUM-BEISPIEL (Silber/Gold-Level)
+# ===================================
+# Basis-Informationen mit Download-Optionen
+# Gut für Auto-Import aus APIs
+
+name: "Visual Studio Code"
+category: "Entwicklung"
+
+# Package-Manager IDs
+identifiers:
+  winget_id: "Microsoft.VisualStudioCode"
+  flatpak_id: "com.visualstudio.code"
+  snap_id: "code"
+  chocolatey_id: "vscode"
+
+# Metadaten
+metadata:
+  publisher: "Microsoft Corporation"
+  homepage: "https://code.visualstudio.com/"
+  license: "MIT"
+  description: "Kostenloser, Open-Source Code-Editor von Microsoft"
+  keywords:
+    - "IDE"
+    - "Editor"
+    - "Programmierung"
+    - "TypeScript"
+
+# Plattform-Informationen
+platforms:
+
+  windows:
+    available: true
+    native: true
+
+    # Download-Optionen
+    downloads:
+      - type: "winget"
+        id: "Microsoft.VisualStudioCode"
+        command: "winget install Microsoft.VisualStudioCode"
+        recommended: true
+
+      - type: "chocolatey"
+        id: "vscode"
+        command: "choco install vscode"
+
+      - type: "installer"
+        url: "https://code.visualstudio.com/download"
+        notes: "Offizieller Installer mit User/System-Auswahl"
+
+  linux:
+    available: true
+    native: true
+
+    # Download-Optionen
+    downloads:
+      - type: "flatpak"
+        id: "com.visualstudio.code"
+        command: "flatpak install flathub com.visualstudio.code"
+        notes: "Sandboxed Version"
+
+      - type: "snap"
+        id: "code"
+        command: "sudo snap install code --classic"
+        recommended: true
+        notes: "Offiziell von Microsoft"
+
+      - type: "apt"
+        distros: ["debian", "ubuntu", "mint"]
+        package: "code"
+        command: "sudo apt install code"
+        notes: "Aus Microsoft Repository"
+
+      - type: "dnf"
+        distros: ["fedora", "rhel"]
+        package: "code"
+        command: "sudo dnf install code"
+
+      - type: "pacman"
+        distros: ["arch", "manjaro"]
+        package: "code"
+        command: "sudo pacman -S code"
+
+      - type: "website"
+        url: "https://code.visualstudio.com/download"
+
+# Migrations-Informationen
+migration:
+  difficulty: "easy"
+  method: "cloud_sync"
+
+  hints:
+    - "VS Code Settings Sync aktivieren (Account erforderlich)"
+    - "Extensions werden automatisch synchronisiert"
+    - "Lokale Ordner müssen neu geöffnet werden"
+
+  restore_steps:
+    - "VS Code auf Linux installieren"
+    - "Mit Microsoft/GitHub Account anmelden"
+    - "Settings Sync aktivieren - automatischer Download aller Einstellungen"
+
+# Alternativen
+alternatives:
+  linux:
+    - name: "VSCodium"
+      reason: "VS Code ohne Microsoft-Telemetrie"
+      flatpak_id: "com.vscodium.codium"
+
+    - name: "Code-OSS"
+      reason: "Open-Source Variante ohne Microsoft-Branding"
+
+# YAML-Metadaten
+yaml_meta:
+  version: "2.0"
+  last_updated: "2025-10-29"
+  contributors:
+    - "MICK"
+  quality_score: 65

@@ -1,0 +1,316 @@
+# ===================================
+# VOLLSTÄNDIGES BEISPIEL (Platin-Level)
+# ===================================
+# Alle verfügbaren Felder ausgefüllt
+# Perfekt für wichtige Programme in Core-DB
+
+name: "Mozilla Firefox"
+category: "Browser"
+
+# Package-Manager Identifikatoren
+identifiers:
+  winget_id: "Mozilla.Firefox"
+  chocolatey_id: "firefox"
+  flatpak_id: "org.mozilla.firefox"
+  snap_id: "firefox"
+
+# Erweiterte Metadaten
+metadata:
+  publisher: "Mozilla Foundation"
+  homepage: "https://www.mozilla.org/firefox/"
+  license: "MPL-2.0"
+  description: "Freier Open-Source Webbrowser mit starkem Fokus auf Privatsphäre und Sicherheit"
+  keywords:
+    - "Browser"
+    - "Web"
+    - "Internet"
+    - "Privacy"
+    - "Open Source"
+  icon_url: "https://www.mozilla.org/media/protocol/img/logos/firefox/browser/logo.svg"
+
+# ============================
+# WINDOWS PLATTFORM
+# ============================
+platforms:
+  windows:
+    available: true
+    native: true
+
+    # Konfigurationspfade (für Backup/Restore)
+    config_paths:
+      - "%APPDATA%\\Mozilla\\Firefox\\Profiles"
+      - "%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles"
+
+    # Wichtige Dateien (priorisiert beim Backup)
+    important_files:
+      - "prefs.js"              # Benutzereinstellungen
+      - "places.sqlite"         # Lesezeichen und Historie
+      - "key4.db"               # Passwort-Datenbank
+      - "logins.json"           # Login-Daten
+      - "sessionstore.jsonlz4"  # Offene Tabs
+      - "cookies.sqlite"        # Cookies
+      - "permissions.sqlite"    # Website-Berechtigungen
+      - "search.json.mozlz4"    # Suchmaschinen
+      - "extensions.json"       # Installierte Add-ons
+      - "extension-preferences.json"
+
+    # Ausschlussmuster (NICHT sichern)
+    exclude_patterns:
+      - "*.lock"                # Lock-Dateien
+      - "*.parentlock"
+      - "cache2/*"              # Browser-Cache
+      - "startupCache/*"
+      - "thumbnails/*"          # Vorschaubilder
+      - "crashes/*"             # Crash-Reports
+      - "safebrowsing/*"
+      - "storage/default/*/cache/*"
+
+    # Unterstützte Dateitypen
+    file_types:
+      - ".html"
+      - ".htm"
+      - ".xhtml"
+      - ".mhtml"
+      - ".svg"
+      - ".xml"
+
+    # Download-Optionen Windows
+    downloads:
+      - type: "winget"
+        id: "Mozilla.Firefox"
+        command: "winget install Mozilla.Firefox"
+        recommended: true
+        notes: "Automatische Updates über Windows Package Manager"
+
+      - type: "chocolatey"
+        id: "firefox"
+        command: "choco install firefox"
+        notes: "Beliebtes Package Management für Windows"
+
+      - type: "installer"
+        url: "https://www.mozilla.org/firefox/download/"
+        notes: "Offizieller Installer von mozilla.org (32/64-bit)"
+
+      - type: "installer_esr"
+        url: "https://www.mozilla.org/firefox/enterprise/"
+        notes: "Extended Support Release für Unternehmen"
+
+  # ============================
+  # LINUX PLATTFORM
+  # ============================
+  linux:
+    available: true
+    native: true
+
+    # Konfigurationspfade
+    config_paths:
+      - "~/.mozilla/firefox"
+      - "~/.cache/mozilla/firefox"
+
+    # Wichtige Dateien (identisch zu Windows)
+    important_files:
+      - "prefs.js"
+      - "places.sqlite"
+      - "key4.db"
+      - "logins.json"
+      - "sessionstore.jsonlz4"
+      - "cookies.sqlite"
+      - "permissions.sqlite"
+      - "search.json.mozlz4"
+      - "extensions.json"
+      - "extension-preferences.json"
+
+    # Ausschlussmuster
+    exclude_patterns:
+      - "*.lock"
+      - "*.parentlock"
+      - "*/cache2/*"
+      - "*/startupCache/*"
+      - "*/thumbnails/*"
+      - "*/crashes/*"
+      - "*/safebrowsing/*"
+      - "*/storage/default/*/cache/*"
+
+    # Unterstützte Dateitypen
+    file_types:
+      - ".html"
+      - ".htm"
+      - ".xhtml"
+      - ".mhtml"
+      - ".svg"
+      - ".xml"
+
+    # Download-Optionen Linux
+    downloads:
+      - type: "flatpak"
+        id: "org.mozilla.firefox"
+        command: "flatpak install flathub org.mozilla.firefox"
+        recommended: true
+        notes: "Sandboxed, automatische Updates, funktioniert auf allen Distros"
+
+      - type: "snap"
+        id: "firefox"
+        command: "sudo snap install firefox"
+        notes: "Vorinstalliert auf Ubuntu 22.04+"
+
+      - type: "apt"
+        distros: ["debian", "ubuntu", "mint", "pop-os"]
+        package: "firefox-esr"
+        command: "sudo apt install firefox-esr"
+        notes: "Extended Support Release in Debian/Ubuntu Repos"
+
+      - type: "apt_mozilla"
+        distros: ["ubuntu", "mint"]
+        package: "firefox"
+        command: |
+          sudo add-apt-repository ppa:mozillateam/ppa
+          sudo apt update
+          sudo apt install firefox
+        notes: "Neueste Version über Mozilla PPA"
+
+      - type: "dnf"
+        distros: ["fedora", "rhel", "centos"]
+        package: "firefox"
+        command: "sudo dnf install firefox"
+        notes: "Offiziell in Fedora Repos"
+
+      - type: "pacman"
+        distros: ["arch", "manjaro", "endeavouros"]
+        package: "firefox"
+        command: "sudo pacman -S firefox"
+        notes: "Rolling Release, immer aktuell"
+
+      - type: "zypper"
+        distros: ["opensuse"]
+        package: "MozillaFirefox"
+        command: "sudo zypper install MozillaFirefox"
+
+      - type: "tarball"
+        url: "https://www.mozilla.org/firefox/download/"
+        notes: "Universal tarball für alle Linux-Distributionen"
+
+# ============================
+# MIGRATIONS-INFORMATIONEN
+# ============================
+migration:
+  difficulty: "easy"
+  method: "export_import"
+
+  # Automatisch generierte Hinweise
+  hints:
+    - "Firefox-Profil kann direkt zwischen Windows und Linux kopiert werden"
+    - "Firefox Sync bietet einfachste Lösung ohne manuelles Kopieren"
+    - "Add-ons funktionieren plattformübergreifend identisch"
+    - "Lesezeichen, Passwörter und Historie werden vollständig übertragen"
+
+  restore_steps:
+    - "Firefox auf Linux installieren (flatpak empfohlen)"
+    - "Firefox einmal starten um Profil zu erstellen, dann schließen"
+    - "Profil-Ordner von Windows nach ~/.mozilla/firefox kopieren"
+    - "Firefox neu starten - alle Einstellungen sind vorhanden"
+    - "Alternative: Firefox Sync Account nutzen für automatische Übertragung"
+
+  # Datenquellen für Migration
+  data_sources:
+    - type: "profile"
+      windows_path: "%APPDATA%\\Mozilla\\Firefox\\Profiles"
+      linux_path: "~/.mozilla/firefox"
+      copy_method: "direct"
+      size_estimate: "100-500 MB"
+      notes: "Profil kann 1:1 kopiert werden, funktioniert problemlos"
+
+    - type: "sync"
+      service: "Firefox Sync"
+      requires_account: true
+      account_url: "https://accounts.firefox.com/"
+      notes: "Einfachste Methode - synchronisiert Lesezeichen, Passwörter, Add-ons, offene Tabs"
+      recommended: true
+
+    - type: "bookmarks_export"
+      windows_path: "Export über Lesezeichen-Manager → Exportieren"
+      linux_path: "Import über Lesezeichen-Manager → Importieren"
+      format: "HTML oder JSON"
+      notes: "Manuelle Alternative wenn Sync nicht gewünscht"
+
+# ============================
+# ALTERNATIVEN
+# ============================
+alternatives:
+  linux:
+    - name: "LibreWolf"
+      reason: "Privacy-fokussierte Firefox-Variante ohne Telemetrie"
+      flatpak_id: "io.gitlab.librewolf-community"
+      notes: "Identisches Profil-Format, direkt migrierbar"
+
+    - name: "Firefox ESR"
+      reason: "Extended Support Release für maximale Stabilität"
+      package: "firefox-esr"
+      notes: "Langzeit-Support, ideal für Unternehmensumgebungen"
+
+    - name: "Waterfox"
+      reason: "Firefox-Fork mit klassischer Oberfläche"
+      notes: "Kompatibel mit Firefox-Profilen"
+
+  windows:
+    - name: "Firefox ESR"
+      reason: "Langzeit-Support für Unternehmen"
+      winget_id: "Mozilla.Firefox.ESR"
+
+# ============================
+# KOMPATIBILITÄT
+# ============================
+compatibility:
+  data_format_compatible: true
+  settings_compatible: true
+  plugins_compatible: true
+  bookmarks_compatible: true
+  passwords_compatible: true
+  notes: |
+    Firefox ist eines der best-migrierbaren Programme überhaupt.
+    Das Profil-Format ist plattformübergreifend identisch.
+    Alle Daten (Lesezeichen, Passwörter, Add-ons, Einstellungen) können
+    direkt übertragen werden ohne Konvertierung.
+
+# ============================
+# NOTIZEN
+# ============================
+notes: |
+  ## Migration-Empfehlung
+
+  **Methode 1: Firefox Sync (Einfachste)**
+  1. Firefox Account erstellen (falls noch nicht vorhanden)
+  2. Auf Windows: Sync aktivieren und warten bis alles hochgeladen ist
+  3. Auf Linux: Firefox installieren und mit gleichem Account anmelden
+  4. Automatisch werden synchronisiert: Lesezeichen, Passwörter, Add-ons, offene Tabs
+
+  **Methode 2: Profil kopieren (Fortgeschritten)**
+  1. Windows Firefox schließen
+  2. Profil-Ordner finden: about:support → "Profilordner öffnen"
+  3. Kompletten Profil-Ordner kopieren
+  4. Linux Firefox installieren, einmal starten, schließen
+  5. Kopierten Ordner nach ~/.mozilla/firefox/<profil> einfügen
+  6. Firefox starten - alles ist da!
+
+  ## Bekannte Probleme
+  - Keine bekannten Probleme bei der Migration
+  - Add-ons funktionieren plattformübergreifend identisch
+  - Passwörter werden mit Master-Passwort geschützt
+
+  ## Performance-Tipps Linux
+  - Flatpak-Version läuft in Sandbox (minimal langsamer)
+  - Native Package (apt/dnf/pacman) hat beste Performance
+  - Hardware-Beschleunigung prüfen: about:support → Graphics
+
+# ============================
+# YAML-METADATEN
+# ============================
+yaml_meta:
+  version: "2.0"
+  last_updated: "2025-10-29"
+  contributors:
+    - "MICK"
+    - "stlas"
+  verified: true
+  quality_score: 100
+  review_date: "2025-10-29"
+  review_status: "approved"
